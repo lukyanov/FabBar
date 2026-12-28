@@ -24,6 +24,11 @@ public struct FabBarAction {
     /// not a gesture VoiceOver can perform.
     public let menu: UIMenu?
 
+    /// What a press-and-hold does in place of presenting [menu], or `nil` (the default) to present
+    /// it: for a host that offers the same choices in a view of its own. The menu's entries stay
+    /// the button's VoiceOver custom actions. A hold that calls this is not also a tap.
+    public let onHold: (() -> Void)?
+
     /// Whether a plain tap opens [menu]. The button then has no action of its own — an "add" button
     /// whose every choice is in its menu, rather than one obvious action with a few alternatives.
     public let opensMenuOnTap: Bool
@@ -38,18 +43,21 @@ public struct FabBarAction {
     ///   - accessibilityLabel: The accessibility label for VoiceOver users.
     ///   - foregroundColor: The icon's colour. Defaults to white.
     ///   - menu: Secondary actions presented on press-and-hold. Defaults to none.
+    ///   - onHold: What a press-and-hold does instead of presenting `menu`. Defaults to presenting it.
     ///   - action: The action to perform when the button is tapped.
     public init(
         systemImage: String,
         accessibilityLabel: String,
         foregroundColor: UIColor = .white,
         menu: UIMenu? = nil,
+        onHold: (() -> Void)? = nil,
         action: @escaping () -> Void
     ) {
         self.systemImage = systemImage
         self.accessibilityLabel = accessibilityLabel
         self.foregroundColor = foregroundColor
         self.menu = menu
+        self.onHold = onHold
         self.opensMenuOnTap = false
         self.action = action
     }
@@ -71,6 +79,7 @@ public struct FabBarAction {
         self.accessibilityLabel = accessibilityLabel
         self.foregroundColor = foregroundColor
         self.menu = menu
+        self.onHold = nil
         self.opensMenuOnTap = true
         self.action = {}
     }

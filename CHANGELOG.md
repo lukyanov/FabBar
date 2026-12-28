@@ -8,6 +8,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- `FabBarAction(onHold:)` — a press-and-hold calls the host instead of presenting `menu`, for an app
+  that offers the same choices in a view of its own. The menu's entries stay VoiceOver custom actions
 - `.fabBar(isCovered:)` — the bar stands down for a screen pushed over the tab, while the tab's
   content keeps the room `.fabBarSafeAreaPadding()` reserves. With `isVisible` for that, a list
   scrolled to its end lost the room, was clamped back, and came out from under the pushed screen
